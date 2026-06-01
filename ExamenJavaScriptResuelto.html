@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title> Examen final de JavaScript Alejandro Páez Milán </title>
+</head>
+<body>
+    <!-- Título principal de la página -->
+    <h1>Reyes Godos</h1>
+    <div>
+        <!-- Campo de texto para escribir el nombre del rey -->
+        <label for="nombreRey">Escribe el nombre del rey que quieres crear:</label>
+        <input type="text" id="nombreRey" placeholder="Por ejemplo: Leovigildo">
+        <!-- Botón que ejecuta la función crearRey() al hacer clic -->
+        <button type="button" id="crearRey" onclick="crearRey()">Crear rey</button>
+    </div>
+    <!-- Contenedor donde se añaden los botones creados -->
+    <div id="listaPelis">
+        <p>Aqui apareceran los botones</p>
+    </div>
+    <script>
+        // Función para crear un botón con el nombre ingresado
+        function crearRey() {
+            // Lee el valor del input con id "nombreRey"
+            let nombre = document.getElementById("nombreRey").value;  
+            // Crea un nuevo elemento <button>
+            let boton = document.createElement("button");
+            // Pone el texto del botón como el nombre ingresado
+            boton.textContent = nombre;
+            // Asigna un id al botón para identificarlo si hace falta
+            boton.id = nombre;
+            // Al hacer clic en el botón, se ejecuta borrarRey() y se pasa el propio botón
+            boton.onclick = function() { borrarRey(this); };
+            // Añade el botón al contenedor con id "listaPelis"
+            document.getElementById("listaPelis").appendChild(boton);
+        }
+        // Función que borra el botón cuando se pulsa
+        function borrarRey(boton) {
+            // Elimina el botón que se le pasa como parámetro del contenedor
+            document.getElementById("listaPelis").removeChild(boton);
+        }
+    </script>
+</body>
+</html>

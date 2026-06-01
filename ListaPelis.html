@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Peliculas</title>
+</head>
+<body>
+   <h1>Peliculas</h1>
+   <div>
+       <label>Nombre de la película:</label>
+       <input type="text" id="nombrePelicula" placeholder="Ej: Gladiator">
+       <button id="crearPelicula" onclick="crearBotonPelicula()">Crear</button>
+   </div>
+   
+   <div id="listaPelis"></div>
+   <script>
+    //El div es un elemento que sirve para estructurar
+    // Creamos la funcion para el boton.
+   function crearBotonPelicula(){
+    // Creamos el boton
+      let boton = document.createElement("button");
+    // guardamos en una variable el nombre que ha puesto el usuario.
+      let nombre = document.getElementById("nombrePelicula").value;
+      // Le asignas el cotenido del input al boton
+      boton.textContent = nombre;
+      boton.id = nombre;
+
+      document.getElementById("listaPelis").appendChild(boton);
+      
+      boton.onclick = () => borrarBoton(boton);
+   }
+
+   function borrarBoton(boton){
+      document.getElementById("listaPelis").removeChild(boton);
+   }
+   </script>
+</body>
+</html>
