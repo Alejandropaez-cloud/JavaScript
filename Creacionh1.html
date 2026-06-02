@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button type="button" onclick="crearH1()">H1s</button>
+    <div id="titulos"></div>
+    <script>
+        let titulos = ["buenas","noches","buenos","dias","a todos","ustedes"];
+
+        function crearH1 () {
+            
+            for (let i = 0; i < titulos.length; i++) {
+                let titulo = document.createElement("h1");
+                titulo.textContent = titulos[i];
+                document.getElementById("titulos").appendChild(titulo);    
+            }
+             // hacemos eva ? o me voy a la cama ??
+             // ... zzz ...
+        } // enga
+    </script>
+    <!-- Resultado final debe ser tantos H1s como 
+    posiciones de Array con los String como content -->
+</body>
+</html>
