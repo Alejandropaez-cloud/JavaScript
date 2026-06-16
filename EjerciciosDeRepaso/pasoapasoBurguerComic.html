@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<body>
+    <h1>Burger Comic - Calcula el precio de tu compra</h1>
+
+    <form id="formularioCompra">
+        <div>Cantidad de hamburguesas normales (3,00 EUR):<input type="number" id="hamburguesasNormales" min="0" value="0"></div>
+        <div>Cantidad de hamburguesas premium (5,00 EUR):<input type="number" id="hamburguesasPremium" min="0" value="0"></div>
+        <div>Cantidad de bebidas (2,00 EUR):<input type="number" id="bebidas" min="0" value="0"></div>
+        <div>Cantidad de patatas (2,50 EUR):<input type="number" id="patatas" min="0" value="0"></div>
+        <div><input type="checkbox" id="quesoExtra">Queso extra (+0,20 EUR por hamburguesa)</div>
+        <div><input type="checkbox" id="doblePepinillo">Doble pepinillo (+0,10 EUR por hamburguesa)</div>
+        <div><input type="checkbox" id="socio">Eres socio (20% de descuento)</div>
+        <div>
+            <button type="button" onclick="calcularCompra()">Calcular</button>
+            <button type="button" onclick="limpiarFormulario()">Borrar</button>
+        </div>
+    </form>
+
+    <div id="resultado" style="display: none;">
+        <h2>Resultado</h2>
+        <p id="subtotalNormales">Subtotal hamburguesas normales: 0.00 EUR</p>
+        <p id="subtotalPremium">Subtotal hamburguesas premium: 0.00 EUR</p>
+        <p id="subtotalBebidas">Subtotal bebidas: 0.00 EUR</p>
+        <p id="subtotalPatatas">Subtotal patatas: 0.00 EUR</p>
+        <p id="subtotalExtras">Subtotal extras: 0.00 EUR</p>
+        <p id="descuentoSocio">Descuento socio: -0.00 EUR</p>
+        <p id="totalCompra">Total: 0.00 EUR</p>
+    </div>
+
+    <script>
+        // Constantes con los precios
+        const PRECIO_NORMAL = 3.00;
+        const PRECIO_PREMIUM = 5.00;
+        const PRECIO_BEBIDA = 2.00;
+        const PRECIO_PATATA = 2.50;
+        const PRECIO_QUESO = 0.20;
+        const PRECIO_PEPINILLO = 0.10;
+        const DESCUENTO_SOCIO = 0.20;
+
+        function calcularCompra() {
+            // Obtenemos la cantidad de cada producto que ha introducido el usuario y lo convertimos a número
+            let normales = document.getElementById("hamburguesasNormales").value;
+            let premium = document.getElementById("hamburguesasPremium").value;
+            let bebidas = document.getElementById("bebidas").value;
+            let patatas = document.getElementById("patatas").value;
+
+            // Sumamos el total de hamburguesas (normales + premium) para calcular los extras después
+            let hamburguesas = normales + premium;
+
+            // Multiplicamos la cantidad de cada producto por su precio
+            let subNormales = normales * PRECIO_NORMAL;
+            let subPremium = premium * PRECIO_PREMIUM;
+            let subBebidas = bebidas * PRECIO_BEBIDA;
+            let subPatatas = patatas * PRECIO_PATATA;
+
+            // Si el checkbox de queso está marcado sumamos 0.20 por cada hamburguesa, si no sumamos 0
+            // Lo mismo con el pepinillo, sumamos 0.10 por cada hamburguesa, si no sumamos 0
+            let subExtras = (document.getElementById("quesoExtra").checked ? PRECIO_QUESO * hamburguesas : 0)
+                          + (document.getElementById("doblePepinillo").checked ? PRECIO_PEPINILLO * hamburguesas : 0);
+
+            // Sumamos todos los subtotales para obtener el total
+            let total = subNormales + subPremium + subBebidas + subPatatas + subExtras;
+
+            // Si el checkbox de socio está marcado el descuento es el 20% del total, si no es 0
+            let descuento = document.getElementById("socio").checked ? total * DESCUENTO_SOCIO : 0;
+
+            // Restamos el descuento al total
+            total -= descuento;
+
+            // Mostramos cada subtotal en su párrafo correspondiente del HTML con 2 decimales
+            document.getElementById("subtotalNormales").textContent = "Subtotal hamburguesas normales: " + subNormales.toFixed(2) + " EUR";
+            document.getElementById("subtotalPremium").textContent = "Subtotal hamburguesas premium: " + subPremium.toFixed(2) + " EUR";
+            document.getElementById("subtotalBebidas").textContent = "Subtotal bebidas: " + subBebidas.toFixed(2) + " EUR";
+            document.getElementById("subtotalPatatas").textContent = "Subtotal patatas: " + subPatatas.toFixed(2) + " EUR";
+            document.getElementById("subtotalExtras").textContent = "Subtotal extras: " + subExtras.toFixed(2) + " EUR";
+            document.getElementById("descuentoSocio").textContent = "Descuento socio: -" + descuento.toFixed(2) + " EUR";
+            document.getElementById("totalCompra").textContent = "Total: " + total.toFixed(2) + " EUR";
+
+            // Hacemos visible el div de resultado que estaba oculto con display none
+            document.getElementById("resultado").style.display = "block";
+        }
+
+        function limpiarFormulario() {
+            // Resetea todos los inputs y checkboxes del formulario a su valor por defecto
+            document.getElementById("formularioCompra").reset();
+
+            // Volvemos a ocultar el div de resultado
+            document.getElementById("resultado").style.display = "none";
+        }
+    </script>
+</body>
+
+</html>
