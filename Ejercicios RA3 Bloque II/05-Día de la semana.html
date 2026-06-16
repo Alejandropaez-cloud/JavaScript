@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5 - Día de la semana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio 5 - Día de la semana</h1>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        const numero = parseInt(prompt("Ingresa un número del 1 al 7:"));
+        const resultado = document.getElementById("resultado");
+        
+        const dias = {
+            1: "Lunes",
+            2: "Martes",
+            3: "Miércoles",
+            4: "Jueves",
+            5: "Viernes",
+            6: "Sábado",
+            7: "Domingo"
+        };
+        
+        if (isNaN(numero) || numero < 1 || numero > 7) {
+            resultado.textContent = "Número inválido";
+            resultado.style.color = "red";
+        } else {
+            resultado.textContent = dias[numero];
+            resultado.style.color = "green";
+        }
+    </script>
+</body>
+</html>

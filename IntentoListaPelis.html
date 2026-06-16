@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <!-- Declara el juego de caracteres para que el navegador interprete correctamente los acentos -->
+   <meta charset="UTF-8">
+   <!-- Ajusta la vista para dispositivos móviles y el zoom inicial -->
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- Título que aparece en la pestaña del navegador -->
+   <title> Intento Lista Peliculas </title>
+</head>
+<body>
+   <!-- Título principal de la página -->
+   <h1>Peliculas</h1>
+   <!-- Contenedor para el formulario simple donde se ingresa el nombre de la película -->
+   <div>
+       <!-- Etiqueta del campo de entrada -->
+       <label>Nombre de la película:</label>
+       <!-- Campo de texto para que el usuario escriba el nombre -->
+       <input type="text" id="nombrePelicula" placeholder="Ej: Gladiator">
+       <!-- Botón que ejecuta la función crearBotonPelicula -->
+       <button id="crearPelicula" onclick="crearBotonPelicula()">Crear</button>
+   </div>
+
+   <!-- Aquí se mostrarán los botones creados dinámicamente -->
+   <div id="listaPelis"></div>
+   <script>
+        function crearBotonPelicula() {
+            let boton = document.createElement("button");
+
+            let nombre = document.getElementById("nombrePelicula").value;
+
+            boton.textContent = nombre;
+            boton.id = nombre;
+
+            document.getElementById("listaPelis").appendChild(boton);
+
+            // Esto se hace para que no se ejecuten las funciones de crear boton y borrar a la vez.
+            boton.onclick = () => borrarBoton(boton);
+        }
+        function borrarBoton(boton) {
+            document.getElementById("listaPelis").removeChild(boton);
+        }
+   </script>
+</body>
+</html>

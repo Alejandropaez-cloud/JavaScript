@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Define el juego de caracteres para que el navegador muestre correctamente los acentos -->
+    <meta charset="UTF-8">
+    <!-- Título de la página que aparece en la pestaña del navegador -->
+    <title> Examen final de JavaScript Alejandro Páez Milán </title>
+</head>
+<body>
+    <!-- Encabezado principal de la página -->
+    <h1>Reyes Godos</h1>
+    <div>
+        <!-- Campo de texto para escribir el nombre del rey que se quiere crear -->
+        <label for="nombreRey">Escribe el nombre del rey que quieres crear:</label>
+        <input type="text" id="nombreRey" placeholder="Por ejemplo: Leovigildo">
+        <!-- Botón que llama a la función crearRey() al hacer clic -->
+        <button type="button" id="crearRey" onclick="crearRey()">Crear rey</button>
+
+        <!-- Salto de línea para separar las dos secciones de entrada -->
+        <br>
+        <!-- Campo de texto para escribir el nombre del rey que se quiere borrar -->
+        <label for="nombreRey">Escribe el nombre del rey que quieres borrar:</label>
+        <input type="text" id="borrarRey" placeholder="Por ejemplo: Leovigildo">
+        <!-- Botón que llama a la función borrarRey() al hacer clic -->
+        <button type="button" id="borrarRey" onclick="borrarRey()">Borrar rey</button>
+    </div>
+    <!-- Contenedor donde se añaden los botones creados -->
+    <div id="listaReyes">
+        <p>Aqui apareceran los botones</p>
+    </div>
+    <script>
+        function crearRey() {
+            let boton = document.createElement("button");
+            let nombre = document.getElementById("nombreRey").value;
+
+            boton.textContent = nombre;
+            boton.id = nombre;
+
+            document.getElementById("listaReyes").appendChild(boton);
+            boton.onclick = () => borrarRey();
+        }
+        function borrarRey(params) {
+            let borrarBoton = document.getElementById("borrarRey").value;
+            document.getElementById("listaReyes").removeChild(document.getElementById(borrarBoton));
+        }
+    </script>
+    
+</body>
+</html>

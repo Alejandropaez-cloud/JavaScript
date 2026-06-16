@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 10 - Mayor de tres números</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio 10 - Mayor de tres números</h1>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        const num1 = parseFloat(prompt("Ingresa el primer número:"));
+        const num2 = parseFloat(prompt("Ingresa el segundo número:"));
+        const num3 = parseFloat(prompt("Ingresa el tercer número:"));
+        
+        const resultado = document.getElementById("resultado");
+        
+        if (isNaN(num1) || isNaN(num2) || isNaN(num3)) {
+            resultado.textContent = "Por favor ingresa números válidos";
+            resultado.style.color = "red";
+        } else {
+            let mayor = num1;
+            
+            if (num2 > mayor) {
+                mayor = num2;
+            }
+            if (num3 > mayor) {
+                mayor = num3;
+            }
+            
+            resultado.innerHTML = `<p>Números: ${num1}, ${num2}, ${num3}</p><p><strong>El mayor es: ${mayor}</strong></p>`;
+            resultado.style.color = "green";
+        }
+    </script>
+</body>
+</html>
