@@ -2,60 +2,29 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 4 - Comparar dos números</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-        }
-        #resultado {
-            margin-top: 20px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 30px;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Ejercicio 4 - Comparar dos números</h1>
-        <div id="resultado"></div>
-    </div>
+    <h1>Ejercicio 4 - Comparar dos números</h1>
+    <p id="resultado"></p>
 
     <script>
-        const num1 = parseFloat(prompt("Ingresa el primer número:"));
-        const num2 = parseFloat(prompt("Ingresa el segundo número:"));
-        const resultado = document.getElementById("resultado");
+        // Pedimos al usuario que ingrese el primer número y lo convertimos a número
+        var num1 = parseFloat(prompt("Ingresa el primer número:"));
         
-        if (isNaN(num1) || isNaN(num2)) {
-            resultado.textContent = "Por favor ingresa números válidos";
-            resultado.style.color = "red";
+        // Pedimos al usuario que ingrese el segundo número y lo convertimos a número
+        var num2 = parseFloat(prompt("Ingresa el segundo número:"));
+        
+        // Comprobamos si el primer número es mayor que el segundo
+        if (num1 > num2) {
+            // Si num1 es mayor, lo mostramos
+            document.getElementById("resultado").innerHTML = num1 + " es mayor que " + num2;
+        } else if (num2 > num1) {
+            // Si num2 es mayor, lo mostramos
+            document.getElementById("resultado").innerHTML = num2 + " es mayor que " + num1;
         } else {
-            if (num1 > num2) {
-                resultado.textContent = `${num1} es mayor que ${num2}`;
-            } else if (num2 > num1) {
-                resultado.textContent = `${num2} es mayor que ${num1}`;
-            } else {
-                resultado.textContent = `${num1} y ${num2} son iguales`;
-            }
-            resultado.style.color = "#333";
+            // Si son iguales, lo mostramos
+            document.getElementById("resultado").innerHTML = num1 + " y " + num2 + " son iguales";
         }
     </script>
 </body>

@@ -2,66 +2,39 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 10 - Mayor de tres números</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-        }
-        #resultado {
-            margin-top: 20px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 30px;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Ejercicio 10 - Mayor de tres números</h1>
-        <div id="resultado"></div>
-    </div>
+    <h1>Ejercicio 10 - Mayor de tres números</h1>
+    <p id="resultado"></p>
 
     <script>
-        const num1 = parseFloat(prompt("Ingresa el primer número:"));
-        const num2 = parseFloat(prompt("Ingresa el segundo número:"));
-        const num3 = parseFloat(prompt("Ingresa el tercer número:"));
+        // Pedimos el primer número y lo convertimos a número decimal
+        var num1 = parseFloat(prompt("Ingresa el primer número:"));
         
-        const resultado = document.getElementById("resultado");
+        // Pedimos el segundo número y lo convertimos a número decimal
+        var num2 = parseFloat(prompt("Ingresa el segundo número:"));
         
-        if (isNaN(num1) || isNaN(num2) || isNaN(num3)) {
-            resultado.textContent = "Por favor ingresa números válidos";
-            resultado.style.color = "red";
-        } else {
-            let mayor = num1;
-            
-            if (num2 > mayor) {
-                mayor = num2;
-            }
-            if (num3 > mayor) {
-                mayor = num3;
-            }
-            
-            resultado.innerHTML = `<p>Números: ${num1}, ${num2}, ${num3}</p><p><strong>El mayor es: ${mayor}</strong></p>`;
-            resultado.style.color = "green";
+        // Pedimos el tercer número y lo convertimos a número decimal
+        var num3 = parseFloat(prompt("Ingresa el tercer número:"));
+        
+        // Declaramos una variable para guardar el número mayor, empezamos con num1
+        var mayor = num1;
+        
+        // Comparamos si num2 es mayor que num1
+        if (num2 > mayor) {
+            // Si es mayor, guardamos num2 como el mayor
+            mayor = num2;
         }
+        
+        // Comparamos si num3 es mayor que el número mayor hasta ahora
+        if (num3 > mayor) {
+            // Si es mayor, guardamos num3 como el mayor
+            mayor = num3;
+        }
+        
+        // Mostramos el resultado con los tres números y cuál es el mayor
+        document.getElementById("resultado").innerHTML = "Números: " + num1 + ", " + num2 + ", " + num3 + " - El mayor es: " + mayor;
     </script>
 </body>
 </html>

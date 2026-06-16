@@ -2,86 +2,45 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 6 - Calculadora básica</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-        }
-        #resultado {
-            margin-top: 20px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 30px;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Ejercicio 6 - Calculadora básica</h1>
-        <div id="resultado"></div>
-    </div>
+    <h1>Ejercicio 6 - Calculadora básica</h1>
+    <p id="resultado"></p>
 
     <script>
-        const num1 = parseFloat(prompt("Ingresa el primer número:"));
-        const operacion = prompt("Ingresa la operación (+, -, *, /):");
-        const num2 = parseFloat(prompt("Ingresa el segundo número:"));
+        // Pedimos el primer número y lo convertimos a número decimal
+        var num1 = parseFloat(prompt("Ingresa el primer número:"));
         
-        const resultado = document.getElementById("resultado");
+        // Pedimos la operación a realizar
+        var operacion = prompt("Ingresa la operación (+, -, *, /):");
         
-        if (isNaN(num1) || isNaN(num2)) {
-            resultado.textContent = "Por favor ingresa números válidos";
-            resultado.style.color = "red";
+        // Pedimos el segundo número y lo convertimos a número decimal
+        var num2 = parseFloat(prompt("Ingresa el segundo número:"));
+        
+        // Declaramos una variable para guardar el resultado del cálculo
+        var resultado_calc;
+        
+        // Comprobamos qué operación quiere hacer el usuario
+        if (operacion === "+") {
+            // Si es suma, sumamos los dos números
+            resultado_calc = num1 + num2;
+        } else if (operacion === "-") {
+            // Si es resta, restamos los dos números
+            resultado_calc = num1 - num2;
+        } else if (operacion === "*") {
+            // Si es multiplicación, multiplicamos los dos números
+            resultado_calc = num1 * num2;
+        } else if (operacion === "/") {
+            // Si es división, dividimos los dos números
+            resultado_calc = num1 / num2;
         } else {
-            let resultado_calc;
-            
-            switch (operacion) {
-                case "+":
-                    resultado_calc = num1 + num2;
-                    break;
-                case "-":
-                    resultado_calc = num1 - num2;
-                    break;
-                case "*":
-                    resultado_calc = num1 * num2;
-                    break;
-                case "/":
-                    if (num2 === 0) {
-                        resultado.textContent = "No se puede dividir entre cero";
-                        resultado.style.color = "red";
-                        resultado_calc = null;
-                    } else {
-                        resultado_calc = num1 / num2;
-                    }
-                    break;
-                default:
-                    resultado.textContent = "Operación inválida";
-                    resultado.style.color = "red";
-                    resultado_calc = null;
-            }
-            
-            if (resultado_calc !== null) {
-                resultado.textContent = `${num1} ${operacion} ${num2} = ${resultado_calc}`;
-                resultado.style.color = "green";
-            }
+            // Si la operación no es válida, mostramos mensaje de error
+            resultado_calc = "Operación inválida";
         }
+        
+        // Mostramos el resultado de la operación
+        document.getElementById("resultado").innerHTML = num1 + " " + operacion + " " + num2 + " = " + resultado_calc;
     </script>
 </body>
 </html>

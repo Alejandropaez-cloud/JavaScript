@@ -2,68 +2,37 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 9 - Año bisiesto</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-        }
-        #resultado {
-            margin-top: 20px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 30px;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Ejercicio 9 - Año bisiesto</h1>
-        <div id="resultado"></div>
-    </div>
+    <h1>Ejercicio 9 - Año bisiesto</h1>
+    <p id="resultado"></p>
 
     <script>
-        const anio = parseInt(prompt("Ingresa un año:"));
-        const resultado = document.getElementById("resultado");
+        // Pedimos al usuario que ingrese un año y lo convertimos a número entero
+        var anio = parseInt(prompt("Ingresa un año:"));
         
-        if (isNaN(anio)) {
-            resultado.textContent = "Por favor ingresa un año válido";
-            resultado.style.color = "red";
+        // Declaramos una variable para saber si es bisiesto
+        var esBisiesto = false;
+        
+        // Comprobamos si el año es divisible por 400 (es bisiesto)
+        if (anio % 400 === 0) {
+            esBisiesto = true;
+        } else if (anio % 100 === 0) {
+            // Si es divisible por 100 pero no por 400 (no es bisiesto)
+            esBisiesto = false;
+        } else if (anio % 4 === 0) {
+            // Si es divisible por 4 pero no por 100 (es bisiesto)
+            esBisiesto = true;
+        }
+        
+        // Comprobamos si es bisiesto
+        if (esBisiesto) {
+            // Si es bisiesto, mostramos que es año bisiesto
+            document.getElementById("resultado").innerHTML = anio + " es un año bisiesto";
         } else {
-            let esBisiesto = false;
-            
-            if (anio % 400 === 0) {
-                esBisiesto = true;
-            } else if (anio % 100 === 0) {
-                esBisiesto = false;
-            } else if (anio % 4 === 0) {
-                esBisiesto = true;
-            }
-            
-            if (esBisiesto) {
-                resultado.innerHTML = `<p>${anio} <strong>es un año bisiesto</strong></p>`;
-                resultado.style.color = "green";
-            } else {
-                resultado.innerHTML = `<p>${anio} <strong>no es un año bisiesto</strong></p>`;
-                resultado.style.color = "red";
-            }
+            // Si no es bisiesto, mostramos que no es año bisiesto
+            document.getElementById("resultado").innerHTML = anio + " no es un año bisiesto";
         }
     </script>
 </body>

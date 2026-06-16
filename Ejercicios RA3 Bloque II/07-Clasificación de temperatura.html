@@ -2,67 +2,26 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 7 - Clasificación de temperatura</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-        }
-        #resultado {
-            margin-top: 20px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 30px;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Ejercicio 7 - Clasificación de temperatura</h1>
-        <div id="resultado"></div>
-    </div>
+    <h1>Ejercicio 7 - Clasificación de temperatura</h1>
+    <p id="resultado"></p>
 
     <script>
-        const temperatura = parseFloat(prompt("Ingresa la temperatura en grados Celsius:"));
-        const resultado = document.getElementById("resultado");
+        // Pedimos la temperatura en grados Celsius y la convertimos a número decimal
+        var temperatura = parseFloat(prompt("Ingresa la temperatura en grados Celsius:"));
         
-        if (isNaN(temperatura)) {
-            resultado.textContent = "Por favor ingresa un número válido";
-            resultado.style.color = "red";
+        // Comprobamos si la temperatura es menor a 0
+        if (temperatura < 0) {
+            // Si es menor a 0, mostramos "Congelado"
+            document.getElementById("resultado").innerHTML = "Congelado";
+        } else if (temperatura <= 25) {
+            // Si es entre 0 y 25 (inclusive), mostramos "Frío/Templado"
+            document.getElementById("resultado").innerHTML = "Frío/Templado";
         } else {
-            let clasificacion;
-            let color;
-            
-            if (temperatura < 0) {
-                clasificacion = "Congelado";
-                color = "blue";
-            } else if (temperatura <= 25) {
-                clasificacion = "Frío/Templado";
-                color = "green";
-            } else {
-                clasificacion = "Caliente";
-                color = "red";
-            }
-            
-            resultado.innerHTML = `<p>Temperatura: ${temperatura}°C</p><p><strong>${clasificacion}</strong></p>`;
-            resultado.style.color = color;
+            // Si es mayor a 25, mostramos "Caliente"
+            document.getElementById("resultado").innerHTML = "Caliente";
         }
     </script>
 </body>

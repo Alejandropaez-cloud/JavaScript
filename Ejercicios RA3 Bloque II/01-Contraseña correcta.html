@@ -2,55 +2,26 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 1 - Contraseña correcta</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-        }
-        #resultado {
-            margin-top: 20px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 30px;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Ejercicio 1 - Contraseña correcta</h1>
-        <div id="resultado"></div>
-    </div>
+    <h1>Ejercicio 1 - Contraseña correcta</h1>
+    <p id="resultado"></p>
 
     <script>
-        const contrasenaSecreta = "12345";
-        const contrasenaUsuario = prompt("Teclea la contraseña:");
+        // Definimos la contraseña secreta
+        var contrasenaSecreta = "12345";
         
-        const resultado = document.getElementById("resultado");
+        // Pedimos al usuario que teclee una contraseña y guardamos lo que escriba
+        var contrasenaUsuario = prompt("Teclea la contraseña:");
         
+        // Comparamos si la contraseña del usuario es igual a la contraseña secreta
         if (contrasenaUsuario === contrasenaSecreta) {
-            resultado.textContent = "Acceso concedido";
-            resultado.style.color = "green";
+            // Si son iguales, mostramos "Acceso concedido"
+            document.getElementById("resultado").innerHTML = "Acceso concedido";
         } else {
-            resultado.textContent = "Acceso denegado";
-            resultado.style.color = "red";
+            // Si no son iguales, mostramos "Acceso denegado"
+            document.getElementById("resultado").innerHTML = "Acceso denegado";
         }
     </script>
 </body>

@@ -2,58 +2,32 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 8 - Login usuario y contraseña</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-        }
-        #resultado {
-            margin-top: 20px;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            min-height: 30px;
-        }
-    </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Ejercicio 8 - Login usuario y contraseña</h1>
-        <div id="resultado"></div>
-    </div>
+    <h1>Ejercicio 8 - Login usuario y contraseña</h1>
+    <p id="resultado"></p>
 
     <script>
-        const usuarioValido = "admin";
-        const contrasenaValida = "12345";
+        // Definimos el usuario válido
+        var usuarioValido = "admin";
         
-        const usuario = prompt("Ingresa el nombre de usuario:");
-        const contrasena = prompt("Ingresa la contraseña:");
+        // Definimos la contraseña válida
+        var contrasenaValida = "12345";
         
-        const resultado = document.getElementById("resultado");
+        // Pedimos al usuario que ingrese el nombre de usuario
+        var usuario = prompt("Ingresa el nombre de usuario:");
         
+        // Pedimos al usuario que ingrese la contraseña
+        var contrasena = prompt("Ingresa la contraseña:");
+        
+        // Comprobamos si el usuario y la contraseña son correctos
         if (usuario === usuarioValido && contrasena === contrasenaValida) {
-            resultado.textContent = "Login exitoso";
-            resultado.style.color = "green";
+            // Si ambos son correctos, mostramos "Login exitoso"
+            document.getElementById("resultado").innerHTML = "Login exitoso";
         } else {
-            resultado.textContent = "Usuario o contraseña incorrectos";
-            resultado.style.color = "red";
+            // Si alguno es incorrecto, mostramos "Usuario o contraseña incorrectos"
+            document.getElementById("resultado").innerHTML = "Usuario o contraseña incorrectos";
         }
     </script>
 </body>
